@@ -354,7 +354,7 @@ block has replaced.
    is_active = true
 +  item_type = "string"
 
-   value_list_items_strings = ["KP", "IR"]
+   value_list_items_strings = ["AQ"]
  }
 ```
 

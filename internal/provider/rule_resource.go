@@ -84,7 +84,7 @@ func (r *ruleResource) checkActionIsClassic(actionCode string) diag.Diagnostics 
 
 func (d *ruleResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Manages a rule for a `CLASSIC` action. For a `FLOW` action, define rules in `authsignal_flow.flow`.",
+		Description: "Manages a rule for a `CLASSIC` action. For a `FLOW` action, define rules in `authsignal_flow.flow`. A rule added to the action outside Terraform doesn't show in a plan, and an apply doesn't remove it.",
 		Attributes: map[string]schema.Attribute{
 			"action_code": schema.StringAttribute{
 				Description: "The name of the action that users perform which you will track. (e.g 'login')",

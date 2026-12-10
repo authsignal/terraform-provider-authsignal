@@ -3,12 +3,12 @@
 page_title: "authsignal_push_authenticator_configuration Resource - terraform-provider-authsignal"
 subcategory: ""
 description: |-
-  Manages the tenant's push authenticator configuration. Destroying the resource deletes the configuration.
+  Manages the tenant's push authenticator configuration. Destroying the resource deletes the configuration. A setting left out of the configuration fails the plan unless the tenant has it at its default, and a rate limit block left out is removed from the tenant.
 ---
 
 # authsignal_push_authenticator_configuration (Resource)
 
-Manages the tenant's push authenticator configuration. Destroying the resource deletes the configuration.
+Manages the tenant's push authenticator configuration. Destroying the resource deletes the configuration. A setting left out of the configuration fails the plan unless the tenant has it at its default, and a rate limit block left out is removed from the tenant.
 
 ## Example Usage
 

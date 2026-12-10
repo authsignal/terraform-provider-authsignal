@@ -50,7 +50,7 @@ func (r *passkeyAuthenticatorConfigurationResource) Metadata(_ context.Context, 
 
 func (r *passkeyAuthenticatorConfigurationResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Manages the tenant's passkey authenticator configuration. Destroying the resource deletes the configuration.",
+		Description: "Manages the tenant's passkey authenticator configuration. Destroying the resource deletes the configuration. A setting left out of the configuration fails the plan unless the tenant has it at its default.",
 		Attributes: map[string]schema.Attribute{
 			"authenticator_id": schema.StringAttribute{
 				Computed: true,

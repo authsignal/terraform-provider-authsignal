@@ -56,7 +56,7 @@ func (r *actionConfigurationResource) Metadata(_ context.Context, req resource.M
 
 func (r *actionConfigurationResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Manages a `CLASSIC` action. Manage its rules with `authsignal_rule`. Use `authsignal_flow` for `FLOW` actions.",
+		Description: "Manages a `CLASSIC` action. Manage its rules with `authsignal_rule`. Use `authsignal_flow` for `FLOW` actions. A rule added to the action outside Terraform doesn't show in a plan and an apply doesn't remove it, so it can change the action's outcome.",
 		Attributes: map[string]schema.Attribute{
 			"action_code": schema.StringAttribute{
 				Description: "The name of the action that users perform which you will track. (e.g 'login')",

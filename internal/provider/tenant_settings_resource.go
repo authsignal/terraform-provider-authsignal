@@ -95,7 +95,7 @@ func (r *tenantSettingsResource) Metadata(_ context.Context, req resource.Metada
 
 func (r *tenantSettingsResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Manages webhook, session, and network settings for the existing tenant. The Management API can't delete them, so a plan to destroy this resource fails. Use a `removed` block with `destroy = false` to stop managing them.",
+		Description: "Manages webhook, session, and network settings for the existing tenant. The Management API can't delete them, so a plan to destroy this resource fails. Use a `removed` block with `destroy = false` to stop managing them. A setting left out of the configuration fails the plan unless the tenant has it at its default, and a webhook block left out is removed from the tenant.",
 		Attributes: map[string]schema.Attribute{
 			"token_duration_in_minutes": schema.Int64Attribute{
 				Description: "Challenge token lifetime in minutes. Also sets the pre-built UI session length.",

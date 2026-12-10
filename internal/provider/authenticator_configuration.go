@@ -102,6 +102,21 @@ func rateLimitAttributes() map[string]schema.Attribute {
 	}
 }
 
+// A sending limit can be a cooldown of a few seconds, so its window has no 1 minute floor.
+func sendingRateLimitAttributes() map[string]schema.Attribute {
+	attributes := rateLimitAttributes()
+	attributes["window_in_minutes"] = schema.Float64Attribute{
+		Description: "Window length in minutes. Must be greater than 0 and at most 1440; fractional values are supported, so `0.5` is 30 seconds.",
+		Required:    true,
+		Validators: []validator.Float64{
+			float64validator.AtMost(1440),
+			greaterThanZeroValidator{},
+		},
+	}
+
+	return attributes
+}
+
 func rateLimitObjectType() types.ObjectType {
 	return types.ObjectType{AttrTypes: rateLimitAttributeTypes}
 }

@@ -197,7 +197,7 @@ func (r *smsAuthenticatorConfigurationResource) Schema(_ context.Context, _ reso
 			Description: "Message delivery limits. All configured limits apply. Leaving it out removes them.",
 			Optional:    true,
 			NestedObject: schema.NestedAttributeObject{
-				Attributes: rateLimitAttributes(),
+				Attributes: sendingRateLimitAttributes(),
 			},
 			Validators: []validator.List{
 				listvalidator.SizeAtLeast(1),

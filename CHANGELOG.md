@@ -15,6 +15,10 @@ BREAKING CHANGES:
 * A plan that destroys `authsignal_tenant_settings`, `authsignal_theme` or `authsignal_pre_built_ui_settings` fails. Use a `removed` block with `destroy = false` to stop managing one. ([#73](https://github.com/authsignal/terraform-provider-authsignal/pull/73))
 * resource/authsignal_value_list: `item_type` is required, and changing it replaces the list. Setting the items to `[]` fails the plan. ([#75](https://github.com/authsignal/terraform-provider-authsignal/pull/75))
 
+NOTES:
+
+* The provider is built with Go 1.26. Releases no longer include a `windows/arm` build, because Go 1.26 removed that port. ([#86](https://github.com/authsignal/terraform-provider-authsignal/pull/86))
+
 ENHANCEMENTS:
 
 * `window_in_minutes` of a sending rate limit accepts a value above 0, so a limit can cover less than a minute. ([#84](https://github.com/authsignal/terraform-provider-authsignal/pull/84))

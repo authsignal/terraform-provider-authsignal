@@ -126,7 +126,7 @@ Optional:
 Required:
 
 - `rate_limit` (Number) Maximum attempts in the window. Must be between 1 and 100.
-- `window_in_minutes` (Number) Window length in minutes. Must be between 1 and 1440; fractional values are supported.
+- `window_in_minutes` (Number) Window length in minutes. Must be greater than 0 and at most 1440; fractional values are supported, so `0.5` is 30 seconds.
 
 
 <a id="nestedatt--submission_rate_limit_configuration"></a>

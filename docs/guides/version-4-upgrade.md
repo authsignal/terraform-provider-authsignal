@@ -185,8 +185,10 @@ covers:
 | `authsignal_pre_built_ui_settings` | `hide_success_screen_on_enrollment` | Yes |
 | `authsignal_theme` | `container.exit_position` | No |
 
-A setting with no default fails the plan whenever the tenant has a value for it. A setting inside
-a block is checked when the configuration sets the block.
+A setting with no default fails the plan whenever the tenant has a value for it.
+`include_credential_public_key` is checked when the configuration sets its block.
+`container.exit_position` is also checked when the configuration leaves `container` out, because
+the rest of the container can be removed and the exit position can't.
 
 The check also runs:
 

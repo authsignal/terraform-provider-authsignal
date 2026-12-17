@@ -221,10 +221,13 @@ assumption about the API.
 These don't meet the bar yet. Don't build on them, and remove an entry in the PR that fixes it.
 
 - A rule added to a CLASSIC action outside Terraform doesn't show in a plan.
+- A setting that no resource has an attribute for doesn't show in a plan.
 - After a rule is deleted, the API renumbers the action's other rules, so the next plan shows
   priority changes.
 - A misspelt key inside a nested attribute is dropped by Terraform and plans as a removal.
 - Some Computed attributes show `(known after apply)` on every update.
+- A `window_in_minutes` with no exact float, such as `0.1`, plans one update after an import or a
+  change outside Terraform.
 
 ## Scope of changes
 

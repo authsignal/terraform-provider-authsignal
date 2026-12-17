@@ -87,6 +87,9 @@ prefix limits.
 4. Then plan your other environments. A setting that differs between tenants shows there as a
    change or a new error, so expect a follow-up change before production applies.
 
+The [Terraform guides](https://docs.authsignal.com/knowledge-base/terraform/overview) in the
+Authsignal documentation cover running one configuration across several tenants.
+
 State written by v3 works as it is. There is no state migration, apart from
 [rules of `FLOW` actions](#rules-of-flow-actions).
 
@@ -299,8 +302,9 @@ The first plan on v4 can show changes:
   clears it.
 
 With `push_provider = "DEFAULT"`, APNs or Firebase credentials that the tenant has and the
-configuration leaves out are removed. State can't hold `fcm_credentials`, so the plan shows the
-Firebase credentials as `fcm_project_id` and `fcm_client_email` going to `null`:
+configuration leaves out are removed. Firebase credentials that a tenant still holds under
+`WEBHOOK` are removed too. State can't hold `fcm_credentials`, so the plan shows the Firebase
+credentials as `fcm_project_id` and `fcm_client_email` going to `null`:
 
 ```
   ~ resource "authsignal_push_authenticator_configuration" "push" {
@@ -366,7 +370,7 @@ Setting the items to `[]` fails the plan. Leave the items attribute out for an e
 
 ## Known issues
 
-v4 doesn't fix these. They are the differences a plan still doesn't show.
+v4 doesn't fix these. In each one, a plan still doesn't match the tenant.
 
 ### A misspelt key plans as a removal
 
@@ -379,11 +383,27 @@ in a plan before applying it.
 A rule added to a `CLASSIC` action outside Terraform doesn't show in a plan, and an apply doesn't
 remove it. Such a rule can change the outcome of an action that Terraform manages.
 
+### Settings without an attribute
+
+A tenant has some settings that no resource has an attribute for yet, such as which events an
+authenticator events webhook receives. A plan doesn't show them, and an apply leaves them as they
+are. Removing `authenticator_events_webhook_config` from the configuration removes the webhook
+along with every setting it has.
+
 ### Rule priorities after a delete
 
 After a rule is deleted, the Management API renumbers the action's other rules, and the next plan
 shows their priorities changing. Applying that plan can fail with "There is already another rule
-with priority", depending on the order Terraform updates the rules in.
+with priority", depending on the order Terraform updates the rules in. If it does, apply again.
+Each apply updates the rules it can, so repeating it completes the change.
+
+### A fractional window can plan one change
+
+`window_in_minutes` accepts fractions, and most fractions, such as `0.1` or `10 / 60`, have no
+exact floating-point value. When such a window was set outside Terraform, or has just been
+imported, the first plan shows the resource changing even though the configuration has the same
+value. The apply changes nothing on the tenant, and the next plan is clean. A window such as `0.5`
+or `0.25` isn't affected.
 
 ## Other changes
 

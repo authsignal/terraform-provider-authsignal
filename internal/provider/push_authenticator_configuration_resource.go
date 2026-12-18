@@ -78,7 +78,9 @@ var fcmBlock = credentialBlock{
 	Name:      fcmCredentialsBlock,
 	Providers: []string{"DEFAULT", "FIREBASE"},
 	Description: "Firebase Cloud Messaging credentials. Required for `FIREBASE` and supported for `DEFAULT`. " +
-		"Derived project and client email values are available as `fcm_project_id` and `fcm_client_email`.",
+		"Derived project and client email values are available as `fcm_project_id` and `fcm_client_email`. " +
+		"With `DEFAULT`, leaving this block out removes the tenant's Firebase credentials and stops push to Android devices. " +
+		"The plan shows that as `fcm_project_id` and `fcm_client_email` changing to `null`.",
 	Members: []credentialMember{
 		{Name: "service_account_key", Kind: credentialString, Secret: true, Required: true, Description: "Service account key as JSON."},
 	},

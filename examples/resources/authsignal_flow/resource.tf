@@ -8,7 +8,7 @@ resource "authsignal_value_list" "blocked_countries" {
   name                     = "Blocked countries"
   is_active                = true
   item_type                = "string"
-  value_list_items_strings = ["KP", "IR"]
+  value_list_items_strings = ["AQ"]
 }
 
 # Load a flow exported from the Authsignal Portal.

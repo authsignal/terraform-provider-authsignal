@@ -219,7 +219,7 @@ func (r *emailOtpAuthenticatorConfigurationResource) Schema(_ context.Context, _
 	}
 
 	resp.Schema = schema.Schema{
-		Description: "Manages the tenant's email OTP authenticator configuration. Destroying the resource deletes the configuration.",
+		Description: "Manages the tenant's email OTP authenticator configuration. Destroying the resource deletes the configuration. A setting left out of the configuration fails the plan unless the tenant has it at its default, and a rate limit block left out is removed from the tenant.",
 		Attributes:  attributes,
 	}
 }

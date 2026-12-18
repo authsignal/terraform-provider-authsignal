@@ -3,12 +3,12 @@
 page_title: "authsignal_rule Resource - terraform-provider-authsignal"
 subcategory: ""
 description: |-
-  Manages a rule for a CLASSIC action. For a FLOW action, define rules in authsignal_flow.flow.
+  Manages a rule for a CLASSIC action. For a FLOW action, define rules in authsignal_flow.flow. A rule added to the action outside Terraform doesn't show in a plan, and an apply doesn't remove it.
 ---
 
 # authsignal_rule (Resource)
 
-Manages a rule for a `CLASSIC` action. For a `FLOW` action, define rules in `authsignal_flow.flow`.
+Manages a rule for a `CLASSIC` action. For a `FLOW` action, define rules in `authsignal_flow.flow`. A rule added to the action outside Terraform doesn't show in a plan, and an apply doesn't remove it.
 
 ## Example Usage
 

@@ -3,12 +3,12 @@
 page_title: "authsignal_push_authenticator_configuration Resource - terraform-provider-authsignal"
 subcategory: ""
 description: |-
-  Manages the tenant's push authenticator configuration. Destroying the resource deletes the configuration.
+  Manages the tenant's push authenticator configuration. Destroying the resource deletes the configuration. A setting left out of the configuration fails the plan unless the tenant has it at its default, and a rate limit block left out is removed from the tenant.
 ---
 
 # authsignal_push_authenticator_configuration (Resource)
 
-Manages the tenant's push authenticator configuration. Destroying the resource deletes the configuration.
+Manages the tenant's push authenticator configuration. Destroying the resource deletes the configuration. A setting left out of the configuration fails the plan unless the tenant has it at its default, and a rate limit block left out is removed from the tenant.
 
 ## Example Usage
 
@@ -45,7 +45,7 @@ resource "authsignal_push_authenticator_configuration" "push" {
 - `apns_credentials_version` (String) Credential rotation marker for `apns_credentials`. Change it to resend the credentials. Use an opaque counter or date, never a secret.
 - `app_attestation_failure_mode` (String) What happens when app attestation fails. Applies only while `require_app_attestation` is true. `BLOCK` refuses the challenge; `ALLOW_WITH_WARNING` allows it and flags it.
 - `credential_lifetime_in_minutes` (Number) Push credential lifetime in minutes. Must be between 0 and 525600.
-- `fcm_credentials` (Attributes, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Firebase Cloud Messaging credentials. Required for `FIREBASE` and supported for `DEFAULT`. Derived project and client email values are available as `fcm_project_id` and `fcm_client_email`. This block is entirely write-only, so `fcm_credentials_version` is required when it is set. (see [below for nested schema](#nestedatt--fcm_credentials))
+- `fcm_credentials` (Attributes, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Firebase Cloud Messaging credentials. Required for `FIREBASE` and supported for `DEFAULT`. Derived project and client email values are available as `fcm_project_id` and `fcm_client_email`. With `DEFAULT`, leaving this block out removes the tenant's Firebase credentials and stops push to Android devices. The plan shows that as `fcm_project_id` and `fcm_client_email` changing to `null`. This block is entirely write-only, so `fcm_credentials_version` is required when it is set. (see [below for nested schema](#nestedatt--fcm_credentials))
 - `fcm_credentials_version` (String) Credential rotation marker for `fcm_credentials`. Change it to resend the credentials. Use an opaque counter or date, never a secret.
 - `is_active` (Boolean)
 - `require_app_attestation` (Boolean) Whether the app must attest its integrity before a push challenge is accepted. `app_attestation_failure_mode` decides what happens when attestation fails.
